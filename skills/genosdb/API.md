@@ -65,7 +65,7 @@ Without it every peer of a name replicates the whole graph. With it a replica is
 
 ## `db.sm` — the Security Manager (present with `sm`)
 
-**Identity.** `startNewUserRegistration()` (a volatile identity and its mnemonic) · `loginOrRecoverUserWithMnemonic(m)` (one method for both) · `protectCurrentIdentityWithWebAuthn()` (a passkey; **returns `null` when the authenticator has no PRF extension** — the session stays a mnemonic session) · `loginCurrentUserWithWebAuthn()` · `hasExistingWebAuthnRegistration()` · `isCurrentSessionProtectedByWebAuthn()` · `isSecurityActive()` · `getActiveEthAddress()` · `getMnemonicForDisplayAfterRegistrationOrRecovery()` (one-time display right after registration or recovery) · `clearSecurity()` (logout) · `abbrAddr(address)`.
+**Identity.** `startNewUserRegistration()` (a volatile identity and its mnemonic) · `loginOrRecoverUserWithMnemonic(m)` (one method for both) · `protectCurrentIdentityWithWebAuthn()` (a passkey; **returns `null` when the authenticator has no PRF extension** — no session is left open, the phrase signs in again) · `loginCurrentUserWithWebAuthn()` · `hasExistingWebAuthnRegistration()` · `isCurrentSessionProtectedByWebAuthn()` · `isSecurityActive()` · `getActiveEthAddress()` · `getMnemonicForDisplayAfterRegistrationOrRecovery()` (one-time display right after registration or recovery) · `clearSecurity()` (logout) · `abbrAddr(address)`.
 
 `setSecurityStateChangeCallback(({ isActive, activeAddress, abbrAddr, isWebAuthnProtected, hasVolatileIdentity, hasWebAuthnHardwareRegistration }) => …)` is the **single source of truth for session UI**: it fires immediately and on every change, so every branch must be idempotent and derived from the state, never from local flags.
 

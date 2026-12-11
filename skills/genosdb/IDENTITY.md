@@ -59,7 +59,7 @@ const protect = async () => { try { if (!await db.sm.protectCurrentIdentityWithW
 const passkeyLogin = async () => { try { if (!await db.sm.loginCurrentUserWithWebAuthn()) toast("Passkey login cancelled", "error") } catch { toast("Could not sign in with the passkey", "error") } }
 ```
 
-`protectCurrentIdentityWithWebAuthn()` returns `null` when cancelled **and when the authenticator has no PRF extension**: the session stays a mnemonic session — say so, never pretend it is protected.
+`protectCurrentIdentityWithWebAuthn()` returns `null` when cancelled **and when the authenticator has no PRF extension**: no session is left open, the phrase signs in again — say so, never pretend it is protected.
 
 ## Signed in
 
