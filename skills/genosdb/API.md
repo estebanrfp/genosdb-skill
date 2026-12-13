@@ -30,7 +30,7 @@ Concurrency: last-write-wins per node by the clock, deterministic tie. When two 
 
 ## Reads
 
-- `const { result } = await db.get(id)`; reactive: `const { result, unsubscribe } = await db.get(id, node => …)`. The callback fires with the node now — `null` if the peer does not hold it yet — then again whenever the node's own clock moves, and `null` once when it is removed, after which the subscription ends. Subscribing before the node arrives is fine.
+- `const { result } = await db.get(id)`; reactive: `const { result, unsubscribe } = await db.get(id, node => …)`. The callback fires with the node now — `null` if the peer does not hold it yet — then again whenever the node's own clock moves forward, and `null` once when it is removed, after which the subscription ends. Subscribing before the node arrives is fine.
 - `db.map(options?, callback?)` — either argument, any order; a callback turns realtime on unless `realtime: false`. Returns `{ results, unsubscribe? }`.
   - `options`: `query` (default all), `field` + `order` (`"asc"` default; strings collate, others numeric, missing → 0; a tie on `field` breaks on the node id in the same direction), `$limit`, `$after` / `$before` (cursors — a node id; only meaningful with an explicit `field`), `realtime`.
   - The callback receives **one event per node**, never an array: `{ id, value, edges, timestamp, action }`, `action` ∈ `initial` (once per current match, delivered sorted) · `added` · `updated` (value, edges or timestamp changed) · `removed` (`value` is `null`). With `$limit`, entering or leaving the window also emits `added` / `removed`.

@@ -29,7 +29,7 @@ When the graph divides into places a peer is in — the channels of a chat, the 
 - **Never repaint the field being typed in right now**: guard with `el === document.activeElement && document.hasFocus()` — `activeElement` alone freezes a window that lost the system focus.
 - Never `alert()` / `confirm()` / `prompt()`. Toast for results, `<dialog method="dialog">` for questions.
 - Call `unsubscribe()` when a view is torn down (a route change, a closed panel); a subscription that outlives its DOM is a leak and a phantom repaint.
-- Show the live role by watching `user:<address>` reactively; derive every session branch from `setSecurityStateChangeCallback`.
+- Show the live role by watching `user:<address>` with `map`, not the reactive `get`; derive every session branch from `setSecurityStateChangeCallback`.
 - Render every peer-written value as text.
 - Verify every data-path change with two real browsers or the Playwright setup in TESTING.md — an embedded preview pane hides animation frames, so nothing reactive arrives there.
 

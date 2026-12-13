@@ -50,7 +50,7 @@ Start from what the application *does*, not from the role names. List every user
 
 - **Gate by degrees, disabled not hidden** (guide §4.4): the control stays visible with a `title` that names the price — *Creating a group needs the publish permission, which arrives with the manager role — you are user*. A ladder the user cannot see is one they cannot climb.
 - **Check app-defined verbs with `executeWithPermission(name)`** before the action: it resolves the address or rejects. It is a courtesy to the user, not the gate — the gate is every receiver's, and a `put` the UI allowed is still refused everywhere if the role does not carry it.
-- **Show the role every peer agrees on**, not the one the client believes: ``db.get(`user:${address}`, cb)`` and paint the badge from the node. A superadmin's controls — an `assignRole` selector on other identities — appear only when the security state says so.
+- **Show the role every peer agrees on**, not the one the client believes: ``db.map({ query: { id: `user:${address}` } }, cb)`` and paint the badge from the node. Not the reactive `db.get`: a role decided before this device signed in arrives under an older clock, and `get` fires only when the clock moves forward ([GET guide](https://github.com/estebanrfp/gdb/blob/main/docs/get-guide.md)). A superadmin's controls — an `assignRole` selector on other identities — appear only when the security state says so.
 
 ## Testing it
 
