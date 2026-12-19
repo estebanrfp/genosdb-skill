@@ -66,7 +66,7 @@ The engine ships minified; what it does is written down in [CRYPTOGRAPHY.md](htt
 
 ```bash
 npm pack genosdb@latest && tar xzf genosdb-*.tgz
-node tests/vectors/verify.mjs --dist package/dist      # 98 checks re-derived from the spec, no GenosDB code
+node tests/vectors/verify.mjs --dist package/dist      # 135 checks re-derived from the spec, no GenosDB code
 ```
 
 ## Sources of truth, in order
