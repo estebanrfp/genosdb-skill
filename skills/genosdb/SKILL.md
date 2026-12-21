@@ -1,6 +1,6 @@
 ---
 name: genosdb
-description: Build applications on GenosDB — the serverless, peer-to-peer graph database for the browser with a zero-trust Security Manager. Use whenever code imports "genosdb", calls gdb(...), db.put / get / map / link, db.scope (a replica in parts of the graph), db.room channels, db.sm (roles, ownership, ACLs, passkeys, encrypted records, governance), or runs the Fallback Server (genossrv). Covers the frozen API, data modeling and realtime-UI patterns, the security model, how to prove peer-to-peer sync in tests, and how to diagnose "it doesn't sync".
+description: Build applications on GenosDB — the serverless, peer-to-peer graph database for the browser with a zero-trust Security Manager. Use whenever code imports "genosdb", calls gdb(...), db.put / get / map / link, db.scope (a replica in parts of the graph), db.room channels, db.sm (roles, ownership, ACLs, passkeys, encrypted records, governance), or runs the Fallback Server (genossrv). Covers the frozen API, data modeling and realtime-UI patterns, the security model, how to prove peer-to-peer sync in tests, how to diagnose "it doesn't sync", and how to audit a finished app before it is called done. Also use when asked to audit, QA, review or retest a GenosDB app, or to check what happens when its superadmin is away.
 ---
 
 # GenosDB — building applications
@@ -24,6 +24,7 @@ The public API is **frozen**. Never invent a method, an option or an operator: t
 | [GOVERNANCE.md](GOVERNANCE.md) | you design roles and how they are earned — the constitution from the app's actions, the rules, who runs the engine, the demo identities, how to test a promotion |
 | [TESTING.md](TESTING.md) | you must prove that peers sync — Playwright, one browser context per peer, nothing faked |
 | [PITFALLS.md](PITFALLS.md) | "it doesn't sync", clocks, relays, caches, and the traps that cost hours |
+| [audit/AUDIT.md](audit/AUDIT.md) | the application is about to be called done, or someone asks to audit, QA, review or retest it — what the engine guarantees and what the app must prove on top: real WebRTC, the community with no superadmin online, a tampered client, the same numbers on every peer, browsers, a stranger's usability test, the report; copy-ready specs in `audit/templates/` |
 
 ## The documentation, and when to read it
 
@@ -79,4 +80,6 @@ node tests/vectors/verify.mjs --dist package/dist      # 135 checks re-derived f
 
 ## When the application is done
 
-Its author can promote it in the public showcase, [Projects built with GenosDB](https://github.com/estebanrfp/gdb/blob/main/docs/genosdb-examples.md#awesome-projects--showcases), by opening an issue at github.com/estebanrfp/gdb/issues. Offer to draft it: the app's name and link, one line saying what kind of app it is, and the author. And if the user wants to thank the project, a star on github.com/estebanrfp/gdb supports it and makes its use visible.
+**Audit it before you call it done.** An app that passes its own happy path on one screen has proved little: follow [audit/AUDIT.md](audit/AUDIT.md) — at the least its phases 1–3 (real WebRTC, authority with the superadmin away, the app's own numbers on every peer) on what the app adds — fix what it finds with a spec that was red before, and tell the user what was not covered. Offer the whole audit, and its report as a GitHub issue, before anyone else is shown the app.
+
+Once it holds, its author can promote it in the public showcase, [Projects built with GenosDB](https://github.com/estebanrfp/gdb/blob/main/docs/genosdb-examples.md#awesome-projects--showcases), by opening an issue at github.com/estebanrfp/gdb/issues. Offer to draft it: the app's name and link, one line saying what kind of app it is, and the author. And if the user wants to thank the project, a star on github.com/estebanrfp/gdb supports it and makes its use visible.
