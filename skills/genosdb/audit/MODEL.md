@@ -35,10 +35,10 @@ app's, and every one has broken a real app:
 1. **What is a fact, and what is derived?** A balance, a stock level, a vote tally, a margin: derived from facts
    on every peer. Is the derivation a pure function of the graph, identical in every arrival order? (LOGIC.md §1)
 2. **Whose facts count?** The engine applies a fact its author's *graph* role permits; the app may need more
-   ("a payment counts only from a treasurer", "a ballot only from the dwelling's holder"). Is that rule applied
+   ("an expense counts only from an accountant", "a vote only from the member it names"). Is that rule applied
    to every fact, on every peer, by the author's role — and which role: now, or when it was signed? (§2)
 3. **What if two facts conflict?** Two devices offline sell the last unit, book the same slot, close the same
-   motion. LWW picks a *node*; it never reconciles meaning. What does the app show? (§3)
+   ticket. LWW picks a *node*; it never reconciles meaning. What does the app show? (§3)
 4. **Where is authority needed live?** Promotions (governance), offices, settings. What does the app do, and
    **say**, while no superadmin is online? (AUTHORITY.md §2)
 5. **What survives a revocation?** If facts are judged by the author's current role, history vanishes for

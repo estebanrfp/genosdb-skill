@@ -6,7 +6,7 @@ import { expect, test } from '@playwright/test'
 import { RUN, openPeer } from './peers.js'
 
 // ADAPT: as in transport.spec.js
-const WHO = 'Administrator (demo)'
+const WHO = 'Superadmin (demo)'
 const write = async (page, text) => { /* write something visible through the UI */ }
 const seen = page => text => page.getByText(text)
 

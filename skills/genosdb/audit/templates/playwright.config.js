@@ -23,6 +23,6 @@ export default defineConfig({
     { name: 'mobile-chrome', use: { ...devices['Pixel 7'] } },
     { name: 'mobile-safari', use: { ...devices['iPhone 15'] } }
   ],
-  // A single HTML file needs only a static server; replace with the app's own dev command
-  ...(TARGET ? {} : { webServer: { command: `PORT=${PORT} bun serve.js`, url: `http://localhost:${PORT}/`, reuseExistingServer: false } })
+  // ADAPT: the app's own dev command; a single HTML file needs only a static server
+  ...(TARGET ? {} : { webServer: { command: `npx serve -l ${PORT} .`, url: `http://localhost:${PORT}/`, reuseExistingServer: false } })
 })

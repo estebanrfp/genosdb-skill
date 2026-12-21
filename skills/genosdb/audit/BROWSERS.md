@@ -34,10 +34,10 @@ Phones are where layouts break: top bars, side rails, dialogs wider than the scr
 
 ## Against the deployment
 
-`TARGET_URL=https://<user>.github.io/<App>/ pnpm exec playwright test` — no web server, the published files. Run it
+`TARGET_URL=https://<the deployment>/ npx playwright test` — no web server, the published files. Run it
 after every publish: the sub-path and the CDN engine are only real there.
 
 ## Real browsers
 
-The user's own browser (through its extension) is for what automation cannot reach: their sign-ins, a quick look.
+A person's everyday browser (driven through an extension, where the agent has one) is for what automation cannot reach: their sign-ins, a quick look.
 Never for P2P proofs: one profile, shared storage.

@@ -13,9 +13,9 @@ export const watchErrors = (page, tag, errors) => {
   page.on('pageerror', error => errors.push(`${tag}: ${error.message}`))
 }
 
-/** ADAPT: how a visitor signs in (the identity door, its demo buttons), or stays a guest. */
+/** ADAPT: how a visitor signs in (the identity door, its demo buttons — GOVERNANCE.md), or stays a guest. */
 const signIn = async (page, button) => {
-  const door = page.locator('#identity-modal')
+  const door = page.getByRole('dialog')   // ADAPT: the app's identity door
   await expect(door).toBeVisible()
   if (button) await door.getByRole('button', { name: button }).click()
   else await page.keyboard.press('Escape')   // a guest: reads, signs nothing

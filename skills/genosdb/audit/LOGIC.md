@@ -11,7 +11,7 @@ Totals, balances, stock, tallies, rankings: computed on each peer from the facts
   exactly what the others show — compare the numbers off both screens (`expect(await books(b)).toEqual(await
   books(a))`), not a count of nodes.
 - **Arrival order does not matter.** Write facts on two peers while one is offline (`setOffline`), reconnect, and
-  compare. A derivation that folds facts in arrival order (a running total stored in a node, "the last payment
+  compare. A derivation that folds facts in arrival order (a running total stored in a node, "the last order
   wins") diverges here.
 - **No derived value is stored as a fact.** A total kept in a node and incremented by each writer is a lost update
   waiting to happen: two writers read 10 and both write 11. Facts are appended (one node each); aggregates are
@@ -19,16 +19,16 @@ Totals, balances, stock, tallies, rankings: computed on each peer from the facts
 
 ## 2. Facts count by their author's role — and which role
 
-The engine applies a fact its author's graph role permits. An app whose rules are finer ("a payment counts only
-from a treasurer") must apply them when deriving, on every peer, to every fact — and decide **which role**: the
+The engine applies a fact its author's graph role permits. An app whose rules are finer ("an expense counts only
+from an accountant") must apply them when deriving, on every peer, to every fact — and decide **which role**: the
 author's role now (then revocation rewrites history, AUTHORITY.md §6) or when the fact was signed (then the app
 must record it where only the superadmin can write). Assert both: a fact by an unauthorized author is shown as not
 counted, and a fact signed before a revocation still counts for a newcomer.
 
 ## 3. Conflicting facts
 
-Two devices act on the same thing while apart: sell the last unit, book one slot, vote twice for one dwelling,
-close a motion twice. LWW decides which *node* wins (D1); it reconciles no meaning, and nothing prevents both
+Two devices act on the same thing while apart: sell the last unit, book one slot, accept one offer twice,
+close one ticket twice. LWW decides which *node* wins (D1); it reconciles no meaning, and nothing prevents both
 facts in a serverless room. The app must have a rule that every peer applies identically — the earliest by clock,
 the one by the higher role, both shown as a conflict — and **say what happened** ("2 units oversold"). Test it
 with `setOffline` on one peer, both acting, then reconnecting.

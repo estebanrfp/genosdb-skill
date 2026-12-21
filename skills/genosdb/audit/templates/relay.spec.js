@@ -15,12 +15,12 @@ import { transportStats } from './webrtc.js'
 
 const room = `relay-${RUN}`
 // ADAPT: the demo identities the app's door offers.
-const SUPERADMIN = 'Administrator (demo)', A = 'Alice (demo)', B = 'Bob (demo)'
+const SUPERADMIN = 'Superadmin (demo)', A = 'Alice (demo)', B = 'Bob (demo)'
 // ADAPT: what the app shows for a peer count, a promoted role, and the role of someone else.
-const peers = page => page.locator('#presence')
-const myRole = page => page.locator('#session-chip .role-tag')
+const peers = page => page.getByTestId('peer-count')   // its text holds the number of peers connected
+const myRole = page => page.getByTestId('my-role')
 const roleOf = (page, who) => page.locator(`[data-person="${who}"]`)
-const PROMOTED = 'resident'
+const PROMOTED = 'user'   // the first rung above guest, or the app's own custom role
 // ADAPT: the numbers a user reads — derived from facts, so they must match on every peer.
 const numbers = async page => ({
   status: await page.locator('#status').textContent(),
@@ -39,11 +39,11 @@ test('peers relay the community and its signed roles while the superadmin is awa
   await expect(myRole(a.page)).toHaveText(PROMOTED, { timeout: 60_000 })
   const seenByA = await numbers(a.page)
   await root.context.close()
-  await expect(peers(a.page)).toHaveText('0 peers', { timeout: 60_000 })   // non-vacuous: nobody else online
+  await expect(peers(a.page)).toHaveText(/\b0\b/, { timeout: 60_000 })   // non-vacuous: nobody else online
 
   // 2. B arrives on a device of its own; only A is online and serves everything.
   let b = await openDevice(bDir, { room, button: B, errors, tag: 'b' })
-  await expect(peers(b.page)).toHaveText('1 peer', { timeout: 60_000 })
+  await expect(peers(b.page)).toHaveText(/\b1\b/, { timeout: 60_000 })
   await expect.poll(() => numbers(b.page), { timeout: 90_000 }).toEqual(seenByA)
   await expect(roleOf(b.page, 'ADAPT: A address')).toContainText(PROMOTED)
 
@@ -55,15 +55,15 @@ test('peers relay the community and its signed roles while the superadmin is awa
 
   // 4. B leaves; the superadmin returns on a fresh device, promotes B in B's absence, and leaves.
   await b.context.close()
-  await expect(peers(a.page)).toHaveText('0 peers', { timeout: 60_000 })
+  await expect(peers(a.page)).toHaveText(/\b0\b/, { timeout: 60_000 })
   root = await openPeer(browser, { room, button: SUPERADMIN, errors, tag: 'superadmin again' })
   await expect(roleOf(a.page, 'ADAPT: B address')).toContainText(PROMOTED, { timeout: 90_000 })
   await root.context.close()
-  await expect(peers(a.page)).toHaveText('0 peers', { timeout: 60_000 })
+  await expect(peers(a.page)).toHaveText(/\b0\b/, { timeout: 60_000 })
 
   // 5. B comes back on the same profile; A is the only peer, and B's promotion comes from A.
   b = await openDevice(bDir, { room, button: B, errors, tag: 'b again' })
-  await expect(peers(b.page)).toHaveText('1 peer', { timeout: 60_000 })
+  await expect(peers(b.page)).toHaveText(/\b1\b/, { timeout: 60_000 })
   await expect(myRole(b.page)).toHaveText(PROMOTED, { timeout: 60_000 })
   // ADAPT: B writes something its new role allows; A shows it.
 

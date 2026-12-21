@@ -1,6 +1,6 @@
 # Auditing a GenosDB application
 
-Run this before an application is called done, before it is shown to anyone, and whenever someone asks to audit,
+For any GenosDB application, whoever wrote it. Run this before it is called done, before it is shown to anyone, and whenever someone asks to audit,
 QA, test, review or retest one. It is part of the skill, not a separate tool: everything in the files beside this
 one assumes the rest of the skill — [TESTING.md](../TESTING.md) above all.
 
@@ -21,7 +21,7 @@ online. [MODEL.md](MODEL.md) draws that line; read it first.
 | 3. The app's own logic | [LOGIC.md](LOGIC.md) | derived state identical in every order, facts counted by their author's role, conflicting facts, aggregates, removals, clocks, reactivity traps |
 | 4. Browsers | [BROWSERS.md](BROWSERS.md) | the engine's floor (OPFS, WebRTC, CompressionStream) on Chromium, Firefox, WebKit and mobile; the deployment |
 | 5. A stranger's eyes | [USABILITY.md](USABILITY.md) | an independent agent uses the app as its users would; then the design checklist |
-| 6. Report | [REPORT.md](REPORT.md) | one GitHub issue: findings by severity, each answered by a commit or a reason, retested |
+| 6. Report | [REPORT.md](REPORT.md) | one issue in the app's tracker: findings by severity, each answered by a commit or a reason, retested |
 
 Copy-ready files are in [templates/](templates/): a multi-engine `playwright.config.js`, `peers.js`
 (a peer per context, a device that comes back), `isolation.spec.js`, `webrtc.js` with `transport.spec.js`,
@@ -60,7 +60,7 @@ asserted, never internals. An audit adds:
 4. Verify every finding before reporting it — reproduce it or find its cause in the code. A tester's report
    is evidence, not truth: its browser may lack a feature, share storage between tabs, or race automation.
 5. File the report (REPORT.md) only with the user's go-ahead: posting is publishing. Fixes are commits the
-   issue links; deferred items go to the app's ROADMAP.md.
+   issue links; deferred items go to the app's roadmap.
 
 A whole audit is long. When the user only asked to build or finish the app, offer it; if they want less, run at
 least phases 1–3 on what the app adds, and say which phases were not run.

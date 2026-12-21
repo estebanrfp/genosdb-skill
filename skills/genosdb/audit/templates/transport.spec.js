@@ -8,7 +8,7 @@ import { RUN, openPeer } from './peers.js'
 import { transportStats } from './webrtc.js'
 
 // ADAPT: who signs in, how a peer writes something visible, and where the other peer sees it.
-const WHO = 'Administrator (demo)'
+const WHO = 'Superadmin (demo)'
 const write = async (page, text) => { /* e.g. post a notice titled `text` through the UI */ }
 const seen = page => text => page.getByText(text)
 

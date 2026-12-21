@@ -10,10 +10,10 @@ filled in. Give it the deployed URL, never the source.
 
 > You are testing **<App>**, <one line: what it is for and who uses it>, as a first-time user would. It is a
 > peer-to-peer app: each browser is a device; there is no server.
-> Open <URL> in a fresh isolated room (append `?room=audit-<random>`; never use the default room — it is the
-> public demo). Sign in with the demo identities on the first screen (<list them and what each is for>).
+> Open <URL> in a fresh isolated room (append `?room=audit-<random>`; never a room real people use, such as a
+> published demo). Sign in as the app lets a visitor — with its demo identities, if it offers them (<list them and what each is for>).
 > Load the sample data if the app offers it.
-> Do, as each role: <the app's main flows, as tasks a user has — "record a payment", "vote for your flat",
+> Do, as each role: <the app's main flows, as tasks a user has — "publish a post", "approve a request",
 > "find who owes the most">. Try to recover from a mistake. Use Enter in forms. Resize to a phone width.
 > For each flow report: did you understand what to do without guessing, what confused you, what failed.
 > Then rank every finding by severity (blocks a task / misleads / slows / cosmetic), with exact steps.
@@ -31,7 +31,7 @@ Walk every view as **every role** (guest, each office, superadmin), at desktop a
 - Every disabled control says *why* (which role it needs) — a tooltip is not enough on touch.
 - A guest waiting for promotion is told so where they land, not only in the identity panel — and the promise
   names its condition (a superadmin online, or the always-on server), never a bare "in 8 seconds".
-- Where a role cannot act by design (an administrator who does not vote), the screen says why.
+- Where a role cannot act by design (an office that by design takes no part in a decision), the screen says why.
 - What an invite link exposes is said when it is copied.
 
 **Reading**

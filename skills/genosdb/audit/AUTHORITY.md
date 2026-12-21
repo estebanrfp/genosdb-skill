@@ -1,7 +1,7 @@
 # Phase 2 — Authority: who may sign what, with whom online
 
 Write the app's authority table first: for each role, the graph verbs it carries (`customRoles`), the app's own
-gates on top ("a payment counts only from a treasurer"), and which of them need a superadmin **online**
+gates on top ("an expense counts only from an accountant"), and which of them need a superadmin **online**
 (promotions by governance, offices assigned by hand) and which do not (everything already signed). Every test
 below checks lines of that table.
 
@@ -51,9 +51,9 @@ constitution and the attacker's real key, waits for peers, and writes directly:
 
 - facts the attacker's graph role does not carry — the engine refuses them everywhere but on the attacker's own
   replica (assert both sides);
-- facts the graph role carries but the app's own gates do not ("a resident records a payment") — the engine
+- facts the graph role carries but the app's own gates do not ("a member approves an expense") — the engine
   applies them, so **the app** must count them for nothing, on every peer, and say so;
-- facts under another's authority (a ballot for someone else's dwelling, an owned node — C1);
+- facts under another's authority (a vote cast in someone else's name, an edit to an owned node — C1);
 - superadmin-only nodes (settings).
 
 Assert on the honest peer's **screen**: nothing it shows changed, and the app names what it does not count.
